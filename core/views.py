@@ -28,11 +28,13 @@ class TagsModelViewSet(ModelViewSet):
 )
 class UserArticleListCreateApiView(ListCreateAPIView):
     serializer_class = serializers.ArticleSerializer
-    queryset = Article.objects.all()
     permission_classes = [IsAuthenticated]
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
+
+    def get_queryset(self):
+        return Article.objects.filter(author=self.request.user)
 
 class UserArticleDetailApiView(RetrieveUpdateDestroyAPIView):
     serializer_class = serializers.ArticleSerializer

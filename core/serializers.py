@@ -8,7 +8,7 @@ class SignUpSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     class Meta:
         model = CustomUser
-        fields = ['username', 'password']
+        fields = ['id', 'username', 'password', 'created_at']
 
     def create(self, validated_data):
         username = validated_data['username']
